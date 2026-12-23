@@ -15,16 +15,17 @@ pub type Count = u16;
 
 /// All the different textures a [Cell] can have.
 #[derive(Clone, Debug, PartialEq)]
+#[repr(u8)]
 pub enum CellImage {
-    Zero,
-    One,
-    Two,
-    Three,
-    Four,
-    Five,
-    Six,
-    Seven,
-    Eight,
+    Zero = 0,
+    One = 1,
+    Two = 2,
+    Three = 3,
+    Four = 4,
+    Five = 5,
+    Six = 6,
+    Seven = 7,
+    Eight = 8,
     Mine,
     WronglyFlagged,
     SelectedMine,
@@ -38,18 +39,13 @@ impl CellImage {
     ///
     /// Panics if the number is >8 as it doesn't have an equivalent CellImage.
     fn from_number(num: u8) -> CellImage {
-        match num {
-            0 => CellImage::Zero,
-            1 => CellImage::One,
-            2 => CellImage::Two,
-            3 => CellImage::Three,
-            4 => CellImage::Four,
-            5 => CellImage::Five,
-            6 => CellImage::Six,
-            7 => CellImage::Seven,
-            8 => CellImage::Eight,
-            _ => panic!("Invalid number: {}", num),
+        if num > 8 {
+            panic!("Invalid number: {}", num);
         }
+
+        //Safety: if num is greater than 8, this function panics.
+        //num is guaranteed to be 0 - 8 at this point.
+        unsafe { std::mem::transmute(num) }
     }
 
     /// Whether the given CellImage is a shown texture. Shown textures represent cells that have

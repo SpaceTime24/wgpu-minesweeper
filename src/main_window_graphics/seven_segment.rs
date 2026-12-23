@@ -1,5 +1,4 @@
 use std::cmp::PartialEq;
-use std::mem;
 
 pub const DIGIT_WIDTH: u16 = 13;
 pub const DIGIT_HEIGHT: u16 = 23;
@@ -42,7 +41,7 @@ impl Image {
             panic!("Invalid number: {}", value);
         }
         // SAFETY: The value is in the range 0-9, so it can be cast to Image.
-        unsafe { mem::transmute(value) }
+        unsafe { std::mem::transmute(value) }
     }
 
     /// Gives the texture coordinates

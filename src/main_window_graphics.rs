@@ -1,5 +1,4 @@
 use cgmath::num_traits::FromPrimitive;
-use cgmath::num_traits::float::FloatCore;
 use std::sync::Arc;
 use wgpu::util::DeviceExt;
 
@@ -636,7 +635,6 @@ fn make_render_pipeline(
     let render_pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
         label: Some("Render Pipeline Layout"),
         bind_group_layouts: &[Some(texture_layout), Some(scaling_layout)],
-        //push_constant_ranges: &[],
         immediate_size: 0,
     });
 
